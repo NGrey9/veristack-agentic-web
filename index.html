@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VeriStack Agentic Security Mesh — Open Agentic Web (WAW MVP 0.3)</title>
+  <meta name="description" content="Portable, browser-native multi-agent security auditor conforming to the Worldwide Agentic Web MVP 0.3 specification with pluggable BYOK inference, consent-first peer loading, and OASIS SARIF 2.1.0 output.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23060A12' stroke='%2334D399' stroke-width='2'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='14' font-weight='700' text-anchor='middle' fill='%236EE7B7'%3EVS%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="top-accent" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">VS</div>
+        <div>
+          <div class="brand-kicker">OPEN AGENTIC WEB · WAW MVP PROFILE 0.3</div>
+          <h1 class="brand-title">VeriStack <em>Agentic Security</em> Mesh</h1>
+        </div>
+      </div>
+      <div class="header-badges" aria-label="Conformance badges">
+        <span class="pill pill-em" id="conformance-pill">WAW 0.3: LOADING...</span>
+        <span class="pill pill-sky">0 SERVER RUNTIME · BROWSER NATIVE</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap main-grid">
+    <!-- Left Column: Interactive Multi-Agent Chat & Audit Workbench -->
+    <section class="card workbench" aria-labelledby="workbench-heading">
+      <div class="card-head">
+        <div>
+          <div class="eyebrow">01 · INTERACTIVE MULTI-AGENT AUDIT WORKBENCH</div>
+          <h2 id="workbench-heading">Run <code>security_orchestrator</code> Directly in Browser</h2>
+        </div>
+        <span class="mono-meta" id="budget-readout">Invocations: 0/12 · Remote: 0/4</span>
+      </div>
+
+      <p class="lead">
+        Paste an MCP 2025-03-26 JSON manifest, GitHub Actions YAML workflow, PostgreSQL/Supabase SQL migration, or Next.js App Router file—or load a 1-click adversarial sample below. The browser runtime delegates to the matching specialist agent with zero server-side code.
+      </p>
+
+      <div class="sample-bar" role="group" aria-label="Adversarial sample artifacts">
+        <button type="button" class="chip-btn" data-sample="mcp_json">Sample: MCP Tool Poisoning</button>
+        <button type="button" class="chip-btn" data-sample="gha_yaml">Sample: AI GitHub Action</button>
+        <button type="button" class="chip-btn" data-sample="pg_sql">Sample: Missing Supabase RLS</button>
+        <button type="button" class="chip-btn" data-sample="nextjs_code">Sample: Next.js CVE-2025-29927</button>
+      </div>
+
+      <label for="ns-input" class="field-label">Message or Security Artifact Payload (Auto-Classified by <code>security_orchestrator</code>)</label>
+      <textarea
+        id="ns-input"
+        data-agent-check="input"
+        class="code-input"
+        rows="8"
+        placeholder="Paste MCP JSON, GitHub Actions YAML, PostgreSQL SQL, or Next.js App Router code to audit..."
+      ></textarea>
+
+      <div class="action-row">
+        <div class="select-group">
+          <label for="artifact-select" class="sr-only">Artifact type</label>
+          <select id="artifact-select" class="select-control">
+            <option value="auto">Auto-Detect Agent</option>
+            <option value="mcp_json">mcp_firewall_agent (MCP 2025-03-26)</option>
+            <option value="gha_yaml">gha_ci_agent (GitHub Actions / AI)</option>
+            <option value="pg_sql">pg_rls_agent (PostgreSQL / Supabase RLS)</option>
+            <option value="nextjs_code">nextjs_edge_agent (Next.js App Router)</option>
+          </select>
+          <label class="toggle-label">
+            <input type="checkbox" id="use-byok-toggle">
+            <span>Include BYOK LLM Synthesis</span>
+          </label>
+        </div>
+        <div class="btn-group">
+          <button type="button" id="ns-send" data-agent-check="send" class="btn btn-primary">Run Multi-Agent Audit</button>
+          <button type="button" id="export-sarif-btn" class="btn btn-secondary">Export SARIF 2.1.0</button>
+        </div>
+      </div>
+
+      <!-- Output Feed -->
+      <div class="output-panel" aria-live="polite">
+        <div class="output-head">
+          <span class="mono-label">AGENT RESPONSE &amp; FINDINGS</span>
+          <span class="status-badge" id="audit-status">READY</span>
+        </div>
+        <div id="audit-results" class="results-list">
+          <p class="empty-state">Select a sample above or paste code and click <strong>Run Multi-Agent Audit</strong> to inspect the live browser delegation trace.</p>
+        </div>
+      </div>
+
+      <div class="trace-panel">
+        <div class="output-head">
+          <span class="mono-label">LIVE DELEGATION &amp; TRUST-BOUNDARY TRACE</span>
+          <span class="mono-meta">Private context: DENY-BY-DEFAULT</span>
+        </div>
+        <pre id="trace-log" class="trace-pre">[]</pre>
+      </div>
+    </section>
+
+    <!-- Right Column: Pluggable BYOK Router + Peer Agent Composition + Portable Artifacts -->
+    <aside class="side-stack">
+      <!-- Pluggable BYOK Router (Tenet 3) -->
+      <section class="card" aria-labelledby="byok-heading">
+        <div class="eyebrow">02 · PLUGGABLE INFERENCE (BYOK — TENET 3)</div>
+        <h2 id="byok-heading">Visitor-Controlled LLM Router</h2>
+        <p class="card-copy">
+          Runs 100% offline in Deterministic Audit Mode with zero key. Optionally supply a Mozilla Otari, OpenAI, or OpenRouter key—stored only in browser <code>localStorage</code> and sent strictly to your selected router, never to peer sites or traces.
+        </p>
+
+        <label for="router-url" class="field-label">Router Base URL (HTTPS)</label>
+        <input id="router-url" type="url" class="text-input" value="https://api.otari.ai/v1">
+
+        <label for="router-model" class="field-label">Model Identifier</label>
+        <input id="router-model" type="text" class="text-input" value="openai/gpt-4o-mini">
+
+        <label for="ns-key" class="field-label">Visitor BYOK API Key (Optional)</label>
+        <input
+          id="ns-key"
+          data-agent-check="key"
+          type="password"
+          autocomplete="off"
+          class="text-input"
+          placeholder="otk_... or sk-... (never leaves your browser except to router)"
+        >
+
+        <div class="btn-row">
+          <button type="button" id="ns-apply" data-agent-check="key-save" class="btn btn-primary btn-sm">Save Router Config</button>
+          <button type="button" id="clear-key-btn" class="btn btn-danger btn-sm">Delete Stored Key</button>
+        </div>
+        <div id="byok-status" class="status-note">Offline Deterministic Mode active · 0 keys stored.</div>
+      </section>
+
+      <!-- Peer-Site Loader & Consent Boundary (Tenet 2) -->
+      <section class="card" aria-labelledby="peer-heading">
+        <div class="eyebrow">03 · PEER AGENT COMPOSITION (TENET 2)</div>
+        <h2 id="peer-heading">Consent-Gated Peer Network Loader</h2>
+        <p class="card-copy">
+          Resolve any HTTPS Open Agentic Web peer URL (<code>https://origin/path/network_name</code>). Always prompts for explicit origin consent, sends <code>credentials: "omit"</code>, and scrubs private context.
+        </p>
+        <label for="peer-url" class="field-label">Peer Agent Network URL</label>
+        <input id="peer-url" type="url" class="text-input" value="https://ngrey9.github.io/nhannt-studio/veristack_security_mesh">
+        <button type="button" id="load-peer-btn" class="btn btn-secondary btn-sm">Inspect &amp; Load Peer Network</button>
+        <div id="peer-status" class="status-note">Peer policy: <code>prompt</code> before any cross-origin fetch.</div>
+      </section>
+
+      <!-- Portable Public Artifacts (Tenet 1) -->
+      <section class="card" aria-labelledby="artifacts-heading">
+        <div class="eyebrow">04 · PUBLIC PORTABLE ARTIFACTS (TENET 1)</div>
+        <h2 id="artifacts-heading">Machine-Readable Web Files</h2>
+        <ul class="artifact-links">
+          <li><a href="./agent-manifest.json" target="_blank" rel="noopener"><code>agent-manifest.json</code></a> <span>Site manifest &amp; peer policy</span></li>
+          <li><a href="./veristack_security_mesh.network.json" target="_blank" rel="noopener"><code>veristack_security_mesh.network.json</code></a> <span>5-agent portable graph</span></li>
+          <li><a href="./links.json" target="_blank" rel="noopener"><code>links.json</code></a> <span>Symbolic peer link map</span></li>
+          <li><a href="./runtime.mjs" target="_blank" rel="noopener"><code>runtime.mjs</code></a> <span>Zero-dep ES module runtime</span></li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+
+  <!-- Explicit Consent Modal (WAW MVP 0.3 §3.1 & §3.2) -->
+  <div id="consent-backdrop" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="consent-title">
+      <div class="eyebrow">EXPLICIT USER CONSENT REQUIRED · WAW MVP 0.3</div>
+      <h3 id="consent-title">Approve Operation?</h3>
+      <p id="consent-desc" class="card-copy"></p>
+      <pre id="consent-details" class="trace-pre"></pre>
+      <div class="btn-row">
+        <button type="button" id="consent-approve" class="btn btn-primary btn-sm">Approve Once</button>
+        <button type="button" id="consent-decline" class="btn btn-danger btn-sm">Decline</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div><strong>VERISTACK STUDIO / NHANNT STUDIO</strong> · MIT Open Source · Worldwide Agentic Web MVP 0.3</div>
+      <div><a href="https://ngrey9.github.io/nhannt-studio/" target="_blank" rel="noopener">ngrey9.github.io/nhannt-studio</a></div>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>

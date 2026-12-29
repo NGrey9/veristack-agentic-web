@@ -1,0 +1,14 @@
+{
+  "name": "veristack-open-agentic-web-mesh",
+  "version": "1.0.0",
+  "description": "Open Agentic Web Challenge (WAW MVP Profile 0.3) conforming browser-native multi-agent security auditor with pluggable BYOK inference, consent-first peer loading, and OASIS SARIF 2.1.0 output.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Thanh Nhan Nguyen (VeriStack Studio / NhanNT Studio)",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}

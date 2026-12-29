@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "networks": {
+    "veristack_security_mesh": {}
+  }
+}
